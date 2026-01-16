@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 💜</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #e6d9ff, #c3b5ff);
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 28px;
+  border-radius: 22px;
+  width: 90%;
+  max-width: 430px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  animation: fadeIn 1.2s ease;
+  z-index: 2;
+}
+
+h1 {
+  color: #7b5cff;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 18px;
+}
+
+.messages {
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.message {
+  margin-bottom: 14px;
+}
+
+button {
+  margin-top: 16px;
+  padding: 11px 26px;
+  border: none;
+  border-radius: 25px;
+  background: #7b5cff;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #6847e6;
+}
+
+.footer {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #999;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  color: rgba(123, 92, 255, 0.4);
+  animation: floatUp 6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Happy Birthday 🎂</h1>
+  <div class="name">Medha Sharma ("chinnipilla") 💜</div>
+  <div class="date"> 23 • 01 • 2026</div>
+  <div class="subtitle">Tap the button… slowly 💜</div>
+
+  <div class="messages" id="messages"></div>
+
+  <button onclick="nextMessage()">Open 💖</button>
+
+  <div class="footer">Made with 💜 just for you</div>
+</div>
+
+<!-- Hidden background music -->
+<audio id="music" loop preload="auto" style="display:none;">
+  <source src="birthday.MP3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const texts = [
+  "Today isn’t just your birthday… it’s the day someone really special came into this world.",
+  "You’ve been my best friend, my comfort, and my safe place — without even trying.",
+  "Thank you for being you. Thank you for staying. And thank you for making my life better.",
+  "I hope this year gives you everything you deserve — happiness, peace, and endless smiles.",
+  "Happy Birthday 💖\n\n— From someone who will always be there for you."
+];
+
+let index = 0;
+let started = false;
+let isTyping = false;
+
+function nextMessage() {
+  if (isTyping || index >= texts.length) return;
+
+  if (!started) {
+    startMusic();
+    setInterval(createHeart, 900);
+    started = true;
+  }
+
+  typeText(texts[index]);
+  index++;
+}
+
+function typeText(text) {
+  isTyping = true;
+
+  const container = document.getElementById("messages");
+  const msg = document.createElement("div");
+  msg.className = "message";
+  container.appendChild(msg);
+
+  let i = 0;
+  const interval = setInterval(() => {
+    msg.innerHTML += text.charAt(i);
+    i++;
+    if (i >= text.length) {
+      clearInterval(interval);
+      isTyping = false;
+    }
+  }, 60);
+}
+
+function startMusic() {
+  const music = document.getElementById("music");
+  music.volume = 0;
+  music.play();
+
+  let v = 0;
+  const fade = setInterval(() => {
+    if (v < 0.4) {
+      v += 0.02;
+      music.volume = v;
+    } else {
+      clearInterval(fade);
+    }
+  }, 200);
+}
+
+function createHeart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "💜";
+  h.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}
+</script>
+
+</body>
+</html>
